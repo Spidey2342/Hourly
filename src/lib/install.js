@@ -33,12 +33,25 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) addEventListener("load
 // An installed app can stay open for days. Coming back after a while loads the newest version, unless you're in the middle of something.
 const mine = document.querySelector('script[src*="/assets/"]')?.getAttribute("src");
 let left = 0;
-document.addEventListener("visibilitychange", async () => {
-  if (document.visibilityState === "hidden") { left = Date.now(); return; }
-  if (!mine || !left || Date.now() - left < 60000) return;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") left = Date.now();
+  else if (left && Date.now() - left > 60000) update();
+});
+addEventListener("pageshow", (e) => { if (e.persisted) update(); }); // the browser brought back a frozen copy of the page
+setInterval(() => document.visibilityState === "visible" && update(), 15 * 60000);
+// A file from an old version can be gone after an update. Load the new version, at most once a minute.
+addEventListener("vite:preloadError", (e) => {
+  const last = +sessionStorage.getItem("hourly-reload") || 0;
+  if (Date.now() - last < 60000) return;
+  e.preventDefault();
+  sessionStorage.setItem("hourly-reload", Date.now());
+  location.reload();
+});
+async function update() {
+  if (!mine) return;
   const busy = () => document.querySelector("dialog[open], header[inert]") || /^#\/sign/.test(location.hash) || document.activeElement?.matches("input");
   try {
     const html = await (await fetch("/", { cache: "no-store" })).text();
     if (html.includes("/assets/") && !html.includes(mine) && !busy()) location.reload();
   } catch { /* offline: carry on */ }
-});
+}

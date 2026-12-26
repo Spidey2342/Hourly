@@ -68,7 +68,7 @@ function DayScroll() {
     const got = photosAt(EMPTY, SAMPLE, DAY, x);
     return got.length > 1 ? got : ["Maya", "Priya", "Jonah"].map((n) => ({ ...samplePhoto(n, SAMPLE.members.indexOf(n), DAY, x, `fill${n}${x}`), reacts: [] }));
   }, [x]);
-  const cells = layout(photos.length), line = LINES.findLast(([h]) => x >= h)[1];
+  const cells = layout(photos.length), line = LINES.filter(([h]) => x >= h).at(-1)[1];
   return (
     <section className="day" ref={ref} aria-label="A day in one group">
       <motion.div className="pin" style={{ background }}>

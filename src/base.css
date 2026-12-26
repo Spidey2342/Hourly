@@ -38,7 +38,7 @@ h1, h2 { font-weight: 400; font-family: var(--fat); line-height: 1.02; text-wrap
 
 .art { width: 100%; display: block; overflow: visible; }
 .art text { font-family: var(--fat); }
-.slap { position: absolute; width: 42cqmin; transform: translate(-50%, -50%); z-index: 1; }
+.slap { position: absolute; width: 34%; width: 42cqmin; transform: translate(-50%, -50%); z-index: 1; }
 .pad { display: flex; flex-direction: column; gap: 14px; min-height: 0; width: 100%; }
 .stage { position: relative; border-radius: 32px; overflow: hidden; background: var(--panel); container-type: size; flex: 1; min-height: 0; }
 .tray { display: flex; align-items: center; justify-content: space-between; gap: 4px; }

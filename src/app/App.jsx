@@ -14,7 +14,7 @@ import { explain, sb } from "../lib/cloud.js";
 import "./app.css";
 
 // Messages sit above any open sheet.
-const lift = (el) => { if (el && !el.matches(":popover-open")) el.showPopover?.(); };
+const lift = (el) => { if (el?.showPopover && !el.matches(":popover-open")) el.showPopover(); };
 
 export default function App() {
   const st = useStore(), g = groupOf(st);
