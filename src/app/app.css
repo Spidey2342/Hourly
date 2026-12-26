@@ -5,6 +5,9 @@
 .app header .sticker { font-size: 30px; transform: rotate(-4deg); }
 .group { display: flex; align-items: center; gap: 10px; background: #100d1799; border-radius: 99px; padding: 6px 16px 6px 6px; min-height: 46px; font-weight: 700; min-width: 0; }
 .group > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group small { display: block; font-size: 12px; line-height: 1.1; font-weight: 600; color: var(--soft); text-align: left; }
+.guest .group { margin-left: auto; } .join { min-height: 46px; padding: 0 18px; flex: none; }
+@media (max-width: 460px) { .app .guest { gap: 8px; } .guest .group { padding: 6px 12px; } .guest .join { padding: 0 14px; } .guest .avs { display: none; } }
 .avs { display: flex; flex: none; gap: 2px; }
 
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 36px; }

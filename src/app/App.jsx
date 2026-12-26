@@ -64,6 +64,7 @@ export default function App() {
   const forget = () => { localStorage.removeItem("hourly-invite"); setInvite(null); };
   const needName = st.auth === "in" && st.loaded && !st.profile;
   const showAccount = sb && st.auth !== "wait" && !(st.auth === "in" && !st.loaded) && (account || invite || needName);
+  const guest = st.auth === "out";
   const [glow, glow2] = sky(tab === "week" ? 18 : day === today() ? hour : 15);
 
   const openCam = () => setCam({ x: new Date().getHours(), day: today() });
@@ -90,11 +91,12 @@ export default function App() {
     <div className="app">
       <motion.div className="glow" animate={{ "--glow": glow, "--glow2": glow2 }} transition={{ duration: 0.8 }} style={{ "--glow": glow, "--glow2": glow2 }} aria-hidden="true" />
       <main>
-        <header inert={busy}>
+        <header inert={busy} className={guest ? "guest" : undefined}>
           <a className="sticker" href="#/" aria-label="Hourly home">Hourly</a>
-          <motion.button className="group" onClick={() => setGroups(true)} whileTap={{ scale: 0.95 }} aria-label={`Group: ${g.name}. Switch group`}>
-            <span className="avs">{g.members.slice(0, 3).map((n, i) => <Avatar key={i} i={g.colors?.[i] ?? i} name={n} />)}</span><span>{g.name}</span>
+          <motion.button className="group" onClick={() => setGroups(true)} whileTap={{ scale: 0.95 }} aria-label={`${g.sample ? "Sample group" : "Group"}: ${g.name}. Switch group`}>
+            <span className="avs">{g.members.slice(0, 3).map((n, i) => <Avatar key={i} i={g.colors?.[i] ?? i} name={n} />)}</span><span>{g.name}{g.sample && <small>Sample</small>}</span>
           </motion.button>
+          {guest && <motion.a className="btn main join" href="#/signup" whileTap={{ scale: 0.95 }}>Sign up</motion.a>}
         </header>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={tab + g.id} initial={{ opacity: 0, x: tab === "week" ? 40 : -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
