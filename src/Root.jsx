@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Landing from "./landing/Landing.jsx";
 import App from "./app/App.jsx";
 import Auth from "./auth/Auth.jsx";
+import Install from "./ui/Install.jsx";
 
 const auth = () => location.hash.match(/^#\/(signup|signin)$/)?.[1];
 // Invite links and the return trip from Google both open the app.
@@ -23,6 +24,7 @@ export default function Root() {
           {signing ? <Auth mode={page} /> : page === "app" ? <App /> : <Landing />}
         </motion.div>
       </AnimatePresence>
+      {!signing && <Install inApp={page === "app"} />}
       {/* A curtain in the brand colour sweeps up on every page change. */}
       <motion.div key={scene + "-wipe"} className="wipe" initial={{ y: "0%" }} animate={{ y: "-105%" }} transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1], delay: 0.12 }} aria-hidden="true" />
     </MotionConfig>

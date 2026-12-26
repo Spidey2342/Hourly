@@ -16,6 +16,12 @@ h1, h2 { font-weight: 400; font-family: var(--fat); line-height: 1.02; text-wrap
 .wipe { position: fixed; inset: 0; z-index: 50; background: var(--tomato); pointer-events: none; }
 .sticker { display: inline-block; font-family: var(--fat); color: var(--ink); -webkit-text-stroke: .24em #fff; paint-order: stroke fill; stroke-linejoin: round; line-height: 1; filter: drop-shadow(0 3px 0 #0004); padding: .12em .16em; white-space: nowrap; }
 
+.install { position: fixed; z-index: 6; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); max-width: 440px; margin: 0 auto; background: #fff; color: var(--ink); border-radius: 30px; padding: 16px; display: grid; grid-template-columns: 60px 1fr; gap: 12px 14px; align-items: center; box-shadow: 0 8px 0 #0003; }
+.install.above { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 104px); }
+.install h2 { font-size: 26px; } .install p { font-size: 15px; line-height: 1.35; margin-top: 4px; }
+.install .only { grid-column: 1 / -1; margin: 0; background: var(--butter); border-radius: 14px; padding: 9px 14px; font-weight: 700; }
+.install .acts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; } .install .btn { background: #17131f14; } .install .btn.main { background: var(--ink); color: #fff; }
+
 .btn { min-height: 52px; border-radius: 99px; padding: 0 24px; font-weight: 700; background: #ffffff24; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .btn.main { background: var(--butter); color: var(--ink); }
 .btn.ink { background: var(--ink); color: #fff; }
