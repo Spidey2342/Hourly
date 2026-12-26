@@ -13,7 +13,7 @@ async function page(req) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(req);
-    if (res.ok) {
+    if (res.ok && new URL(req.url).pathname === "/") {
       const html = await res.clone().text();
       await cache.put("/", new Response(html, { headers: { "content-type": "text/html" } })); // saved without the address, which can hold a sign-in code
     }

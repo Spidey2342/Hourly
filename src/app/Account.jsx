@@ -52,7 +52,9 @@ export default function Account({ st, invite, say, onClose, onJoined }) {
 
         {step === "join" && <><p>Everyone in the group will see the photos you post there.</p><button className="btn main wide" disabled={busy || !group} onClick={join}>Join group</button></>}
 
+        {(step === "in" || step === "join") && <a className="link" href="/privacy/">Privacy</a>}
         {step === "me" && <div className="foot">
+          <a className="link" href="/privacy/">Privacy</a>
           <button className="link" disabled={busy} onClick={out}>Sign out</button>
           {!sure ? <button className="link" onClick={() => setSure(true)}>Delete account</button>
             : <div className="danger"><p>This deletes your account, photos and stickers for good.</p><div className="row"><button className="btn" onClick={() => setSure(false)}>Keep it</button><button className="btn red" disabled={busy} onClick={erase}>Delete for good</button></div></div>}

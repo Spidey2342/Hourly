@@ -77,7 +77,7 @@ dialog.sheet { border-radius: 32px; background: var(--panel); width: min(calc(10
 /* accounts and invites */
 .account p { font-size: 16px; margin: 6px 0 16px; }
 .btn.red { background: #c9371a; }
-.link { min-height: 44px; padding: 0 6px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+a.link { display: inline-flex; align-items: center; } .link { min-height: 44px; padding: 0 6px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
 .who-form.who-form { display: grid; gap: 18px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .danger { width: 100%; background: #ffffff12; border-radius: 22px; padding: 16px; margin-top: 8px; } .danger p { margin: 0 0 12px; color: #fff; }

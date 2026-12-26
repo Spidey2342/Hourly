@@ -19,6 +19,8 @@
 .auth .swap { margin-top: 18px; text-align: center; }
 .auth .swap a { font-weight: 700; color: var(--butter); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 10px 4px; }
 
+.auth .fine { text-align: center; font-size: 15px; } .auth .fine a { color: #e6e0f0; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 8px 4px; }
+
 /* shared by the pages and the sheets */
 .ways .btn { width: 100%; min-height: 56px; }
 .ways form { display: flex; gap: 8px; margin: 14px 0 0; }

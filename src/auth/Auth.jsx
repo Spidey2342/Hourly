@@ -96,6 +96,7 @@ export default function Auth({ mode }) {
             </>}
             <SignIn google={joining ? "Sign up with Google" : "Sign in with Google"} before={before} />
             <p className="swap">{joining ? "Already have an account?" : "New here?"} <a href={joining ? "#/signin" : "#/signup"}>{joining ? "Sign in" : "Sign up"}</a></p>
+            <p className="fine"><a href="/privacy/">How Hourly handles your photos and data</a></p>
           </motion.section>
         </AnimatePresence>
       </div>

@@ -14,6 +14,7 @@ Then open the address it prints. `npm run build` makes the version you would put
 - `src/landing/` landing page
 - `src/app/` the app: day view, camera, photo viewer, weekly video, groups
 - `src/auth/` sign-up and sign-in pages
+- `privacy/` the privacy policy page
 - `src/ui/` shared pieces: icons, stickers, video player
 - `src/lib/music.js` the three beats
 - `src/lib/video.js` the weekly video and export

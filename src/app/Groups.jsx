@@ -12,10 +12,11 @@ function Invite({ g, say }) {
     setBusy(true);
     try {
       const url = `${location.origin}${location.pathname}#/join/${await rpc("invite_code", { p_group: g.id, p_fresh: fresh })}`;
+      const text = `Join ${g.name} on Hourly! We each post one photo an hour, and every week it turns into a video.`;
       setLink(url);
       if (fresh) say("New link made. The old one is off.");
-      else if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: `Join ${g.name} on Hourly`, url }).catch(() => {});
-      else await navigator.clipboard.writeText(url).then(() => say("Invite link copied"), () => {});
+      else if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: `Join ${g.name} on Hourly`, text, url }).catch(() => {});
+      else await navigator.clipboard.writeText(`${text}\n${url}`).then(() => say("Invite copied. Paste it in your chat."), () => {});
     } catch (e) { say(explain(e)); }
     setBusy(false);
   };

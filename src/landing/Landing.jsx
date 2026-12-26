@@ -166,7 +166,7 @@ export default function Landing() {
         <motion.div className="sticker" initial={{ scale: 0.2, rotate: -30 }} whileInView={{ scale: 1, rotate: -4 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 200, damping: 11 }}>It's {now}</motion.div>
         <h2>What are you looking at?</h2>
         <Cta>Post this hour</Cta>
-        <footer>Hourly is an early version.{sb ? "" : " Your groups and photos stay in this browser for now."} Sample photos from <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>.</footer>
+        <footer>Hourly is an early version.{sb ? "" : " Your groups and photos stay in this browser for now."} Sample photos from <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>. <a href="/privacy/">Privacy</a></footer>
       </section>
     </main>
   );
