@@ -1,0 +1,54 @@
+:root {
+  --ink: #17131f; --night: #100d17; --panel: #1d1926; --soft: #cbc4d8; --butter: #ffd84a; --tomato: #ff5a36;
+  --fat: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", sans-serif;
+  --ui: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.45 var(--ui); color: #fff; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-decoration: none; }
+h1, h2 { font-weight: 400; font-family: var(--fat); line-height: 1.02; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
+.icon { width: 22px; height: 22px; flex: none; }
+.wipe { position: fixed; inset: 0; z-index: 50; background: var(--tomato); pointer-events: none; }
+.sticker { display: inline-block; font-family: var(--fat); color: var(--ink); -webkit-text-stroke: .24em #fff; paint-order: stroke fill; stroke-linejoin: round; line-height: 1; filter: drop-shadow(0 3px 0 #0004); padding: .12em .16em; white-space: nowrap; }
+
+.btn { min-height: 52px; border-radius: 99px; padding: 0 24px; font-weight: 700; background: #ffffff24; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.btn.main { background: var(--butter); color: var(--ink); }
+.btn.ink { background: var(--ink); color: #fff; }
+.btn.big { min-height: 62px; padding: 0 30px; font-size: 19px; }
+.btn:disabled { opacity: .5; }
+.round { width: 48px; height: 48px; border-radius: 50%; background: #ffffff24; display: grid; place-items: center; flex: none; }
+.round:disabled { opacity: .35; }
+
+.av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; font: 400 17px/1 var(--fat); color: var(--ink); flex: none; }
+.photo { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.mosaic { position: relative; border-radius: 30px; overflow: hidden; isolation: isolate; background: #0005; }
+.cell { position: absolute; overflow: hidden; background: var(--panel); container-type: size; box-shadow: 0 0 0 1.5px var(--night); }
+.name { position: absolute; left: 10px; bottom: 10px; border-radius: 99px; padding: 3px 11px; font-weight: 700; font-size: 13px; color: var(--ink); max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.art { width: 100%; display: block; overflow: visible; }
+.art text { font-family: var(--fat); }
+.slap { position: absolute; width: 42cqmin; transform: translate(-50%, -50%); z-index: 1; }
+.pad { display: flex; flex-direction: column; gap: 14px; min-height: 0; width: 100%; }
+.stage { position: relative; border-radius: 32px; overflow: hidden; background: var(--panel); container-type: size; flex: 1; min-height: 0; }
+.tray { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.tray button:not(.round) { flex: 1; min-width: 44px; max-width: 76px; transition: opacity .2s; }
+.tray button:disabled { opacity: .35; }
+
+.film { position: relative; }
+.film canvas { width: 100%; display: block; border-radius: 32px; background: var(--panel); }
+.play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; border-radius: 32px; }
+.play i { width: 80px; height: 80px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 5px 0 #0005; transition: opacity .2s; }
+.play i .icon { width: 36px; height: 36px; }
+.play.on i { opacity: 0; }
+@media (hover: hover) { .play.on:hover i { opacity: 1; } }
+.play.on:focus-visible i { opacity: 1; }
+.vibes { display: inline-flex; background: #ffffff1c; border-radius: 99px; padding: 5px; }
+.vibes button { position: relative; min-height: 46px; padding: 0 20px; border-radius: 99px; font-weight: 700; }
+.vibes i { position: absolute; inset: 0; border-radius: 99px; background: #fff; }
+.vibes span { position: relative; }
+.vibes [aria-pressed=true] { color: var(--ink); }
