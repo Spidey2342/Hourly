@@ -122,7 +122,8 @@ export async function refresh() {
   });
   const groups = [...state.groups.filter((g) => !g.shared), ...shared];
   const find = (id) => groups.some((g) => g.id === id);
-  const cur = want && find(want) ? want : find(state.cur) ? state.cur : "sample";
+  // The sample group is only for people without an account.
+  const cur = want && want !== "sample" && find(want) ? want : state.cur !== "sample" && find(state.cur) ? state.cur : (shared[0] || groups.find((g) => !g.sample) || SAMPLE).id;
   const g = shared.find((q) => q.id === cur);
   let map = state.shared, own = state.own;
   if (g) {

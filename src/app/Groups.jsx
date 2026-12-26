@@ -48,7 +48,7 @@ export default function Groups({ st, say, onClose, onSwitch, onAccount }) {
     <Modal className="sheet" label="Your groups" onClose={onClose}>
       <div className="inner">
         <div className="top"><h2>Your groups</h2><button className="round" aria-label="Close" onClick={onClose}><Icon n="x" /></button></div>
-        {st.groups.map((g, i) => (
+        {st.groups.filter((g) => !g.sample || !signedIn).map((g, i) => (
           <motion.button key={g.id} className="g" aria-pressed={g.id === st.cur} onClick={() => { switchGroup(g.id); onSwitch(); }} whileTap={{ scale: 0.97 }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
             <Avatar i={i} name={g.name} /><span>{g.name}<small>{about(g)}</small></span>
           </motion.button>

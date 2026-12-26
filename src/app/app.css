@@ -84,3 +84,13 @@ dialog.sheet { border-radius: 32px; background: var(--panel); width: min(calc(10
 .invite { display: grid; gap: 6px; justify-items: center; margin: 14px 0; text-align: center; } .invite .danger { text-align: left; }
 .inner .invite input { width: 100%; font-size: 14px; }
 .av.blank { background: #ffffff2e; }
+
+/* signed in, no group yet */
+.start { text-align: center; padding-top: 10px; } .start h1 { font-size: 42px; margin-top: 30px; }
+.start p { color: #e6e0f0; margin: 12px auto 22px; max-width: 32ch; }
+.start form { display: flex; gap: 8px; } .start input { flex: 1; min-width: 0; height: 54px; border-radius: 99px; border: 1px solid #ffffff73; background: #0004; padding: 0 20px; }
+.start .hintline { font-size: 15px; color: var(--soft); }
+.spots { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; height: min(40svh, 340px); transform: rotate(-1.5deg); }
+.spot { border-radius: 26px; border: 2px dashed #ffffff66; display: grid; place-items: center; min-width: 0; overflow: hidden; }
+.spot.mine { border: 0; } .spot b { font: 400 clamp(20px, 8vw, 38px)/1.05 var(--fat); color: var(--ink); transform: rotate(-4deg); overflow-wrap: anywhere; padding: 8px; }
+.loading { text-align: center; color: var(--soft); padding-top: 30vh; opacity: 0; animation: late .3s .8s forwards; } @keyframes late { to { opacity: 1; } }

@@ -7,6 +7,7 @@ import Day from "./Day.jsx";
 import Week from "./Week.jsx";
 import Camera, { shrink } from "./Camera.jsx";
 import Viewer from "./Viewer.jsx";
+import Start from "./Start.jsx";
 import Groups from "./Groups.jsx";
 import Account from "./Account.jsx";
 import { explain, sb } from "../lib/cloud.js";
@@ -65,6 +66,8 @@ export default function App() {
   const needName = st.auth === "in" && st.loaded && !st.profile;
   const showAccount = sb && st.auth !== "wait" && !(st.auth === "in" && !st.loaded) && (account || invite || needName);
   const guest = st.auth === "out";
+  // Signed in, the sample group never shows: first your groups load, then you're in one or starting one.
+  const loading = st.auth === "wait" || (st.auth === "in" && !st.loaded), fresh = st.auth === "in" && st.loaded && !!g.sample, real = !loading && !fresh;
   const [glow, glow2] = sky(tab === "week" ? 18 : day === today() ? hour : 15);
 
   const openCam = () => setCam({ x: new Date().getHours(), day: today() });
@@ -93,26 +96,29 @@ export default function App() {
       <main>
         <header inert={busy} className={guest ? "guest" : undefined}>
           <a className="sticker" href="#/" aria-label="Hourly home">Hourly</a>
-          <motion.button className="group" onClick={() => setGroups(true)} whileTap={{ scale: 0.95 }} aria-label={`${g.sample ? "Sample group" : "Group"}: ${g.name}. Switch group`}>
+          {fresh && st.profile && <motion.button className="group" onClick={() => setAccount(true)} whileTap={{ scale: 0.95 }} aria-label="Your account"><Avatar i={st.profile.color} name={st.profile.name} /><span>{st.profile.name}</span></motion.button>}
+          {real && <motion.button className="group" onClick={() => setGroups(true)} whileTap={{ scale: 0.95 }} aria-label={`${g.sample ? "Sample group" : "Group"}: ${g.name}. Switch group`}>
             <span className="avs">{g.members.slice(0, 3).map((n, i) => <Avatar key={i} i={g.colors?.[i] ?? i} name={n} />)}</span><span>{g.name}{g.sample && <small>Sample</small>}</span>
-          </motion.button>
+          </motion.button>}
           {guest && <motion.a className="btn main join" href="#/signup" whileTap={{ scale: 0.95 }}>Sign up</motion.a>}
         </header>
-        <AnimatePresence mode="wait" initial={false}>
+        {loading && <p className="loading" role="status">Getting your groups…</p>}
+        {fresh && <Start profile={st.profile} say={say} onNeedName={() => setAccount(true)} onCreated={() => { setTab("today"); setDay(today()); setGroups(true); }} />}
+        {real && <AnimatePresence mode="wait" initial={false}>
           <motion.div key={tab + g.id} initial={{ opacity: 0, x: tab === "week" ? 40 : -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             {tab === "today"
               ? <Day st={st} g={g} day={day} hour={hour} setDay={setDay} onCam={openCam} onPick={pick} onView={setView} />
               : <Week st={st} g={g} hour={hour} busy={busy} setBusy={setBusy} say={say} />}
           </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>}
       </main>
-      <nav className="bar" aria-label="Main" inert={busy} style={busy ? { opacity: 0.4 } : undefined}>
+      {real && <nav className="bar" aria-label="Main" inert={busy} style={busy ? { opacity: 0.4 } : undefined}>
         {["today", "shutter", "week"].map((k) => k === "shutter"
           ? <motion.button key={k} className="shutter" aria-label="Take this hour's photo" onClick={openCam} whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.88 }}><Icon n="cam" /></motion.button>
           : <button key={k} className="tab" aria-current={tab === k ? "page" : undefined} onClick={() => { setTab(k); if (k === "today") setDay(today()); scrollTo(0, 0); }}>
               {tab === k && <motion.i layoutId="tab" transition={{ type: "spring", stiffness: 480, damping: 34 }} />}<span>{k === "today" ? "Today" : "The week"}</span>
             </button>)}
-      </nav>
+      </nav>}
       <input type="file" ref={file} accept="image/*" hidden onChange={picked} />
       <AnimatePresence>
         {cam && <Camera key="cam" cam={cam} group={g.name} onClose={() => setCam(null)} onPick={() => pick(cam.x)} onRetry={() => setCam({ x: cam.x, day: cam.day })} onPost={post} />}
