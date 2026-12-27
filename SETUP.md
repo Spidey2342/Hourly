@@ -6,6 +6,12 @@ Sign up at https://supabase.com and create a project. Keep the database password
 ## 2. Create the database
 In the project, open **SQL Editor**, paste in everything from `supabase/setup.sql`, and press **Run**. Do this once.
 
+Then do the same with `supabase/safety.sql`, which adds report and block. After you've signed up in the app, make yourself the person who sees reports by running this with your own email:
+
+```sql
+insert into private.admins select id from auth.users where email = 'you@example.com';
+```
+
 ## 3. Turn on Google sign-in
 1. In Supabase, open **Authentication > Sign In / Providers > Google** and copy the **callback URL** shown there.
 2. In https://console.cloud.google.com, make a project and open **Google Auth Platform**. Fill in **Branding**. Under **Data Access**, add the `openid` scope.

@@ -8,7 +8,7 @@ import { linksFor, removeFiles, rpc, sb, upload } from "./cloud.js";
 export const SAMPLE = { id: "sample", name: "The Usuals", members: ["You", "Maya", "Theo", "Priya", "Jonah"], sample: true };
 const KEY = "hourly";
 let state = { groups: [SAMPLE], cur: "sample", posts: new Map(), reacts: {}, ready: false,
-  auth: sb ? "wait" : "off", user: null, profile: null, loaded: false, shared: new Map(), own: {} };
+  auth: sb ? "wait" : "off", user: null, profile: null, loaded: false, safety: null, shared: new Map(), own: {} };
 let want = null; // the shared group to reopen once it has loaded
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -137,7 +137,9 @@ export async function refresh() {
   }
   if (mine !== turn || state.user?.id !== me) return; // something newer has started
   want = null;
-  set({ groups, cur, profile: home.profile, loaded: true, shared: map, own });
+  // `blocked` is missing until supabase/safety.sql has been run; report and block stay hidden until then.
+  const safety = home.blocked ? { blocked: home.blocked, paused: home.paused, admin: home.admin, reports: home.reports } : null;
+  set({ groups, cur, profile: home.profile, loaded: true, safety, shared: map, own });
 }
 sb?.auth.onAuthStateChange((_, session) => {
   const user = session?.user || null;
@@ -145,11 +147,14 @@ sb?.auth.onAuthStateChange((_, session) => {
   if (user) set({ auth: "in", user, loaded: false });
   else {
     const groups = state.groups.filter((g) => !g.shared);
-    set({ auth: "out", user: null, profile: null, loaded: false, groups, cur: groups.some((g) => g.id === state.cur) ? state.cur : "sample", shared: new Map(), own: {} });
+    set({ auth: "out", user: null, profile: null, loaded: false, safety: null, groups, cur: groups.some((g) => g.id === state.cur) ? state.cur : "sample", shared: new Map(), own: {} });
   }
   if (user) setTimeout(() => refresh().catch(() => {}), 0); // not inside the auth callback, which holds a lock
 });
 export async function saveProfile(name, color) { await rpc("save_profile", { p_name: name, p_color: color }); await refresh(); }
+export async function blockPerson(id) { await rpc("block_person", { p_user: id }); await refresh(); }
+export async function unblockPerson(id) { await rpc("unblock_person", { p_user: id }); await refresh(); }
+export const sendReport = (why, who, gid) => rpc("report", who.photo ? { p_reason: why, p_photo: who.photo } : { p_reason: why, p_user: who.id, p_group: gid });
 export async function joinGroup(code) { want = await rpc("join_group", { p_code: code }); await refresh(); }
 export async function leaveGroup(gid) {
   await removeFiles(await rpc("my_files", { p_group: gid }));

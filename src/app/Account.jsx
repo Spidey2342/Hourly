@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { Reports } from "./Safety.jsx";
 import { COLORS } from "../lib/core.js";
 import { explain, rpc, sb } from "../lib/cloud.js";
-import { deleteAccount, joinGroup, saveProfile } from "../lib/store.js";
+import { deleteAccount, joinGroup, saveProfile, unblockPerson } from "../lib/store.js";
 import SignIn from "../auth/SignIn.jsx";
 import "../auth/auth.css";
-import { Icon, Modal } from "../ui/ui.jsx";
+import { Avatar, Icon, Modal } from "../ui/ui.jsx";
 
 export default function Account({ st, invite, say, onClose, onJoined }) {
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [name, setName] = useState(st.profile?.name || ""), [color, setColor] = useState(st.profile?.color ?? 0);
   const [group, setGroup] = useState(undefined); // undefined: looking, null: no such invite
-  const [sure, setSure] = useState(false);
+  const [sure, setSure] = useState(false), [reports, setReports] = useState(false);
 
   useEffect(() => { if (invite) rpc("preview_invite", { p_code: invite }).then(setGroup, () => setGroup(null)); }, [invite]);
 
@@ -25,6 +26,7 @@ export default function Account({ st, invite, say, onClose, onJoined }) {
   const save = run(async () => { await saveProfile(name.trim(), color); if (!invite) { onClose(); say("Saved"); } });
   const join = run(async () => { await joinGroup(invite); onJoined(); say(`You're in ${group.name}`); });
   const out = run(async () => { check(await sb.auth.signOut({ scope: "local" })); onClose(); say("Signed out"); });
+  const unblock = (p) => run(async () => { await unblockPerson(p.id); say(`${p.name} is unblocked`); });
   const erase = run(async () => { await deleteAccount(); onClose(); say("Your account and photos are deleted"); });
 
   const dead = invite && group === null, step = dead ? "dead" : st.auth !== "in" ? "in" : !st.profile ? "name" : invite ? "join" : "me";
@@ -49,6 +51,10 @@ export default function Account({ st, invite, say, onClose, onJoined }) {
           </div>
           <button className="btn main wide" disabled={busy || !name.trim()}>{step === "name" ? "Continue" : "Save"}</button>
         </form>}
+
+        {step === "me" && st.safety?.blocked.length > 0 && <div className="people"><h3>Blocked</h3>{st.safety.blocked.map((p) => <div className="person" key={p.id}><Avatar i={p.color} name={p.name} /><span>{p.name}</span><button className="link" disabled={busy} onClick={unblock(p)}>Unblock</button></div>)}</div>}
+        {step === "me" && st.safety?.admin && <button className="btn wide" onClick={() => setReports(true)}><Icon n="flag" />Reports ({st.safety.reports})</button>}
+        {reports && <Reports say={say} onClose={() => setReports(false)} />}
 
         {step === "join" && <><p>Everyone in the group will see the photos you post there.</p><button className="btn main wide" disabled={busy || !group} onClick={join}>Join group</button></>}
 

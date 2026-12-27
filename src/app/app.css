@@ -94,3 +94,11 @@ a.link { display: inline-flex; align-items: center; } .link { min-height: 44px; 
 .spot { border-radius: 26px; border: 2px dashed #ffffff66; display: grid; place-items: center; min-width: 0; overflow: hidden; }
 .spot.mine { border: 0; } .spot b { font: 400 clamp(20px, 8vw, 38px)/1.05 var(--fat); color: var(--ink); transform: rotate(-4deg); overflow-wrap: anywhere; padding: 8px; }
 .loading { text-align: center; color: var(--soft); padding-top: 30vh; opacity: 0; animation: late .3s .8s forwards; } @keyframes late { to { opacity: 1; } }
+
+/* report and block */
+.safety .g .icon { flex: none; width: 24px; height: 24px; } .safety .g { background: #ffffff12; }
+.safety .top h2 { overflow-wrap: anywhere; min-width: 0; } .safety > p { font-size: 16px; margin: 12px 0 18px; }
+.people { margin: 14px 0; } .inner h3 { font-size: 16px; margin: 18px 0 6px; }
+.person { display: flex; align-items: center; gap: 12px; padding: 4px 0 4px 12px; font-weight: 600; } .person > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.report { background: #ffffff12; border-radius: 24px; padding: 14px; margin-top: 12px; } .report > img { display: block; width: 100%; max-height: 46vh; object-fit: contain; border-radius: 16px; background: #0005; }
+.report h3 { margin: 12px 0 4px; } .report > p { margin: 0 0 12px; }

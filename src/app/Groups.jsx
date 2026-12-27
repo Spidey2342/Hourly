@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { explain, rpc, sb } from "../lib/cloud.js";
 import { createGroup, leaveGroup, switchGroup } from "../lib/store.js";
 import { Avatar, Icon, Modal } from "../ui/ui.jsx";
+import Safety from "./Safety.jsx";
 
 const about = (g) => g.sample ? "Sample group: " + g.members.join(", ") : g.members.length > 1 ? g.members.join(", ") : g.shared ? "Just you so far. Invite someone." : "Only on this device";
 
@@ -34,6 +35,16 @@ function Invite({ g, say }) {
   );
 }
 
+function People({ g, say }) {
+  const [who, setWho] = useState(null);
+  return (
+    <div className="people">
+      {g.members.map((name, i) => i > 0 && <div className="person" key={g.ids[i]}><Avatar i={g.colors[i]} name={name} /><span>{name}</span><button className="round" aria-label={`Report or block ${name}`} onClick={() => setWho({ id: g.ids[i], name })}><Icon n="more" /></button></div>)}
+      {who && <Safety who={who} group={g.id} say={say} onClose={() => setWho(null)} onBlocked={() => setWho(null)} />}
+    </div>
+  );
+}
+
 export default function Groups({ st, say, onClose, onSwitch, onAccount }) {
   const [name, setName] = useState(""), [busy, setBusy] = useState(false);
   const cur = st.groups.find((g) => g.id === st.cur), signedIn = st.auth === "in";
@@ -54,6 +65,7 @@ export default function Groups({ st, say, onClose, onSwitch, onAccount }) {
             <Avatar i={i} name={g.name} /><span>{g.name}<small>{about(g)}</small></span>
           </motion.button>
         ))}
+        {cur.shared && st.safety && cur.members.length > 1 && <People key={"p" + cur.id} g={cur} say={say} />}
         {cur.shared && <Invite key={cur.id} g={cur} say={say} />}
         <form onSubmit={submit}><input value={name} onChange={(e) => setName(e.target.value)} placeholder="New group name" aria-label="New group name" maxLength={24} required /><button className="btn main" disabled={busy}>Create</button></form>
         {sb ? <button className="g" onClick={onAccount}>{st.profile ? <Avatar i={st.profile.color} name={st.profile.name} /> : <span className="av blank" />}<span>{st.profile?.name || (signedIn ? "Finish signing up" : "Sign up or sign in")}<small>{st.profile ? "Your account" : "To share groups with friends"}</small></span></button>

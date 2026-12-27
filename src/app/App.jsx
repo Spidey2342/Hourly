@@ -9,6 +9,7 @@ import Camera, { shrink } from "./Camera.jsx";
 import Viewer from "./Viewer.jsx";
 import Start from "./Start.jsx";
 import Groups from "./Groups.jsx";
+import Paused from "./Paused.jsx";
 import Account from "./Account.jsx";
 import { explain, sb } from "../lib/cloud.js";
 import "./app.css";
@@ -64,10 +65,11 @@ export default function App() {
   }, [st.auth, busy]);
   const forget = () => { localStorage.removeItem("hourly-invite"); setInvite(null); };
   const needName = st.auth === "in" && st.loaded && !st.profile;
-  const showAccount = sb && st.auth !== "wait" && !(st.auth === "in" && !st.loaded) && (account || invite || needName);
+  const showAccount = sb && !st.safety?.paused && st.auth !== "wait" && !(st.auth === "in" && !st.loaded) && (account || invite || needName);
   const guest = st.auth === "out";
   // Signed in, the sample group never shows: first your groups load, then you're in one or starting one.
-  const loading = st.auth === "wait" || (st.auth === "in" && !st.loaded), fresh = st.auth === "in" && st.loaded && !!g.sample, real = !loading && !fresh;
+  const loading = st.auth === "wait" || (st.auth === "in" && !st.loaded), paused = st.auth === "in" && st.loaded && !!st.safety?.paused;
+  const fresh = st.auth === "in" && st.loaded && !!g.sample && !paused, real = !loading && !fresh && !paused;
   const [glow, glow2] = sky(tab === "week" ? 18 : day === today() ? hour : 15);
 
   const openCam = () => setCam({ x: new Date().getHours(), day: today() });
@@ -103,6 +105,7 @@ export default function App() {
           {guest && <motion.a className="btn main join" href="#/signup" whileTap={{ scale: 0.95 }}>Sign up</motion.a>}
         </header>
         {loading && <p className="loading" role="status">Getting your groups…</p>}
+        {paused && <Paused say={say} />}
         {fresh && <Start profile={st.profile} say={say} onNeedName={() => setAccount(true)} onCreated={() => { setTab("today"); setDay(today()); setGroups(true); }} />}
         {real && <AnimatePresence mode="wait" initial={false}>
           <motion.div key={tab + g.id} initial={{ opacity: 0, x: tab === "week" ? 40 : -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
